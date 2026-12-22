@@ -21,6 +21,12 @@ migrateup:
 migratedown:
 	migrate -path databases/migration -database "$(DB_URL)" -verbose down
 
+migrateup1:
+	migrate -path databases/migration -database "$(DB_URL)" -verbose up 1
+
+migratedown1:
+	migrate -path databases/migration -database "$(DB_URL)" -verbose down 1
+
 sqlc:
 	sqlc generate -f databases/sqlc.yaml
 
@@ -33,4 +39,4 @@ server:
 mock:
 	mockgen -package mockdb -destination databases/mock/store.go github.com/sitinisrina/simplebank-project/databases/sqlc Store
 
-.PHONY: postgres start stop createdb dropdb migrateup migratedown sqlc test server mock
+.PHONY: postgres start stop createdb dropdb migrateup migratedown migrateup1 migratedown1 sqlc test server mock
