@@ -42,7 +42,7 @@ func RandomMoney() int64 {
 
 // generates a random currency from a list of currencies
 func RandomCurrency() string {
-	currencies := []string{"USD", "EUR", "CAD"}
+	currencies := []string{USD, EUR, CAD}
 	n := len(currencies)
 	return currencies[rand.Intn(n)]
 }
